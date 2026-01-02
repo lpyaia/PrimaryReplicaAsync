@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using System.Linq.Expressions;
+using Microsoft.EntityFrameworkCore;
 using WebApp.Domain.Entities;
 using WebApp.Infrastructure.Data.Replica;
 
@@ -25,5 +26,21 @@ public class ReplicaRepository<T> : IReplicaRepository<T>
             .Set<T>()
             .AsNoTracking()
             .SingleOrDefaultAsync(x => x.Id == id, cancellationToken);
+    }
+
+    public async Task<T?> GetByIdAsync(
+        int id,
+        Expression<Func<T, object>>[] includes,
+        CancellationToken cancellationToken
+    )
+    {
+        IQueryable<T> query = _replica.Set<T>();
+
+        foreach (var include in includes)
+        {
+            query = query.Include(include);
+        }
+
+        return await query.FirstOrDefaultAsync(x => x.Id == id, cancellationToken);
     }
 }

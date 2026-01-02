@@ -6,7 +6,7 @@ namespace WebApp.Infrastructure.Data.Primary;
 
 public class PrimaryDbContext : DbContext
 {
-    public PrimaryDbContext(DbContextOptions options)
+    public PrimaryDbContext(DbContextOptions<PrimaryDbContext> options)
         : base(options) { }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)

@@ -37,7 +37,7 @@ public static class GetTodo
         }
     }
 
-    public class Handler(IPrimaryRepository<Todo> primaryRepository)
+    public class Handler(IReplicaRepository<Todo> replicaRepository)
         : IRequestHandler<GetTodoQuery, TodoDto>
     {
         public async ValueTask<TodoDto> Handle(
@@ -45,7 +45,7 @@ public static class GetTodo
             CancellationToken cancellationToken
         )
         {
-            var todo = await primaryRepository.GetByIdAsync(
+            var todo = await replicaRepository.GetByIdAsync(
                 request.Id,
                 [t => t.Items],
                 cancellationToken
